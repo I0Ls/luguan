@@ -2,7 +2,7 @@
 
 **Lightweight Unified GPU Acceleration Network**
 
-> 比OpenGL性能更强，比Vulkan轻量 （灵感与取名均来自OpenGL和vulkan）
+> 比OpenGL更轻量，比Vulkan轻量 （灵感与取名均来自OpenGL和vulkan）
 > —— 基于 OpenGL 4.3 计算着色器，面向核显（iGPU）优化的luguan。
 
 `v0.3.0`
@@ -19,7 +19,7 @@
 - **更全的数学算子**（v0.3.0）：三角函数、双参数反正切、裁剪、取整、归约 min/prod 等
 - **性能**：Buffer 池复用、着色器缓存、内置 Profiler 计时报告
 
-## 安装
+## 使用前
 
 ```bash
 pip install numpy PyOpenGL PyOpenGL-accelerate glfw
@@ -27,6 +27,7 @@ pip install numpy PyOpenGL PyOpenGL-accelerate glfw
 
 
 要求：Python 3.8+，支持 OpenGL 4.3+ 的 GPU（核显即可），Windows / Linux（MAC并未完全适配）。
+注：下载后请解压（不会的问deep seek），并且删除__pycache__，运行 benchmark.py 首次编译
 
 ## 快速开始
 
