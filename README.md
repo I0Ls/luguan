@@ -2,10 +2,10 @@
 
 **Lightweight Unified GPU Acceleration Network**
 
-> 比 OpenGL 简单、比 Vulkan 轻量的 Python GPU 计算库
-> —— 基于 OpenGL 4.3 计算着色器，面向核显（iGPU）优化。
+> 比OpenGL性能更强，比Vulkan轻量 （灵感与取名均来自OpenGL和vulkan）
+> —— 基于 OpenGL 4.3 计算着色器，面向核显（iGPU）优化的luguan。
 
-`v0.3.0` · I0L_S™ © 2026 I0L_S
+`v0.3.0`
 
 ---
 
@@ -25,13 +25,8 @@
 pip install numpy PyOpenGL PyOpenGL-accelerate glfw
 ```
 
-可选（音频可视化示例需要）：
 
-```bash
-pip install scipy soundfile sounddevice
-```
-
-要求：Python 3.8+，支持 OpenGL 4.3+ 的 GPU（核显即可），Windows / Linux。
+要求：Python 3.8+，支持 OpenGL 4.3+ 的 GPU（核显即可），Windows / Linux（MAC并未完全适配）。
 
 ## 快速开始
 
@@ -151,16 +146,6 @@ with ctx.error_check():
 
 > 注：纯 OpenGL 的 matmul 是朴素三重循环实现，与 LUGUAN 的分块共享内存算法不同口径，差值包含算法差距。
 
-## 示例应用
-
-**audio-visualizer** —— GPU 音频可视化播放器（独立示例项目，位于本仓库同级目录 `audio-visualizer/`，依赖本库）：
-
-- `audio_engine`：soundfile 加载 + sounddevice 实时播放 + numpy.fft 实时频谱
-- `gpu_visualizer`：luguan 计算着色器（频谱聚合 128 bands + 4096 粒子物理）
-- `renderer`：OpenGL 渲染（频谱柱 / 粒子点精灵 / 波形线 / UI）
-- 控制：空格播放/暂停、`T` 切换主题（neon/fire/ocean/matrix/rainbow）、`←→` 快退快进、`ESC` 退出、拖拽加载、滚轮音量
-
-> 如需把示例一并放进本仓库，将 `audio-visualizer/` 复制到仓库根目录即可。
 
 ## 版本历史
 
@@ -173,6 +158,6 @@ with ctx.error_check():
 - 同步算子每帧有一次 CPU↔GPU 全量拷贝（API 设计使然）；追求逐算子零往返请用 `Stream`
 - 磁盘着色器缓存依赖驱动对 `glGetProgramBinary` 的支持（Intel Windows 驱动不支持时会自动禁用，不影响功能）
 
-## 许可证
+## 鸣谢
 
-I0L_S™ © 2026 I0L_S。上传 GitHub 时建议补充 LICENSE 文件。
+- 感谢伟大的D老师提供测试和代码，感谢K老师和D老师互相扯皮得出的方向。
